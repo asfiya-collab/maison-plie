@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maison Plie</title>
+  <meta name="description" content="A handbag that unfolds into a five-pocket organiser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--espresso:#17110f;--champagne:#f1e6d4;--cognac:#b8743f;--wine:#5b1426;--cream:#f6ecdc}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--champagne);color:#201613;font:300 16px/1.7 Jost,system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{max-width:1180px;margin:auto;padding-inline:24px}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(241,230,212,.92);backdrop-filter:blur(12px)}
+    nav strong{font:400 28px "Great Vibes",cursive}nav a:not(.brand){font-size:12px;text-transform:uppercase;letter-spacing:.18em;margin-left:24px}
+    .hero{min-height:700px;display:grid;grid-template-columns:1fr 1fr}.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:70px max(24px,calc((100vw - 1180px)/2));padding-right:7vw}
+    .script{font-family:"Great Vibes",cursive;font-weight:400}.hero-copy .script{font-size:82px;color:var(--wine);line-height:1;margin-bottom:18px}
+    .kicker{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.32em;color:var(--cognac)}
+    h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.05;margin:.35em 0}
+    h1{font-size:54px}h1 em{color:var(--cognac)}h2{font-size:52px}.hero-copy p{max-width:520px;color:#6f5b4f}
+    .btn{display:inline-flex;align-items:center;gap:14px;width:max-content;margin-top:24px;padding:16px 24px;border:1px solid var(--espresso);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.22em}
+    .btn.fill{background:var(--cognac);border-color:var(--cognac);color:white}.hero-art{background:var(--espresso);display:grid;place-items:center;padding:60px}
+    .bag-stage{width:min(430px,75vw);aspect-ratio:1/1.1;display:grid;place-items:center;position:relative;perspective:800px}
+    .bag{width:72%;aspect-ratio:.86;background:linear-gradient(135deg,#74172f,#3f0d1d);border:2px solid #d1a269;border-radius:4px 4px 20px 20px;box-shadow:0 32px 70px #0008;display:grid;place-items:center;position:relative;transform:rotateY(-7deg)}
+    .bag:before{content:"";position:absolute;left:12%;right:12%;top:22%;bottom:12%;border:1px solid #d1a269;border-radius:3px}.monogram{font:italic 44px "Bodoni Moda",serif;color:#d7b16f}
+    .strap{position:absolute;top:-28%;width:55%;height:58%;border:5px solid #d1a269;border-bottom:0;border-radius:100px 100px 0 0}
+    .marquee{background:var(--cognac);color:white;padding:14px 0;text-align:center;font:italic 18px "Bodoni Moda",serif;letter-spacing:.08em}
+    section{padding:100px 0}.dark{background:var(--espresso);color:var(--cream)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.split p{color:#6f5b4f}.dark p{color:#f6ecdcaa}
+    .diagram{padding:36px;background:#241a16;border:1px solid #ffffff18}.organiser{aspect-ratio:1.25;display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+    .pocket{background:linear-gradient(135deg,#752036,#43101f);border:1px solid #d7b16f;transform:skew(var(--skew,0deg))}.pocket.center{grid-column:2;grid-row:1/3;border-radius:8px;display:grid;place-items:center;color:#d7b16f;font:30px "Bodoni Moda",serif}
+    .range{width:100%;accent-color:var(--cognac);margin-top:24px}
+    .readout{display:flex;gap:40px;margin-top:24px}.readout b{display:block;font:44px "Bodoni Moda",serif;color:var(--cognac)}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{min-height:250px;padding:26px;border:1px solid #ffffff16;background:#241a16;display:flex;flex-direction:column;justify-content:space-between}
+    .feature span{font:46px "Great Vibes",cursive;color:#dba46e}.feature h3{color:white;font-size:24px}.feature p{color:#f6ecdcaa}
+    .colours{background:#3a0f1b;color:var(--cream);transition:.5s}.swatches{display:flex;gap:10px;margin-top:24px}.swatch{width:44px;height:44px;border:2px solid #fff8;border-radius:50%;cursor:pointer}.swatch.active{outline:2px solid white;outline-offset:4px}
+    .colour-box{height:420px;border:1px solid #ffffff22;display:grid;place-items:center}.colour-bag{width:210px;height:260px;border-radius:8px 8px 30px 30px;background:var(--bag,#5b1426);border:3px solid #d7b16f;box-shadow:0 30px 60px #0007;display:grid;place-items:center}
+    .dimensions{display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:center}.profile{height:330px;border:1px solid #20161322;display:flex;align-items:flex-end;justify-content:center;padding:30px}.profile-box{width:180px;height:250px;border:3px solid #201613;border-radius:6px 6px 20px 20px;position:relative}.profile-box:after{content:"5 cm";position:absolute;right:-70px;bottom:20px;color:var(--cognac)}
+    .faq details{border-top:1px solid #20161322;padding:20px 0}.faq details:last-child{border-bottom:1px solid #20161322}.faq summary{font:24px "Bodoni Moda",serif;cursor:pointer}
+    footer{background:var(--espresso);color:var(--cream);padding:70px 0 24px}.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.team{display:grid;gap:10px}.team div{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding-bottom:8px}.copyright{border-top:1px solid #ffffff22;margin-top:50px;padding-top:20px;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
+    @media(max-width:820px){nav a:not(.brand){display:none}.hero{grid-template-columns:1fr}.hero-copy{min-height:520px}.hero-copy .script{font-size:58px}.hero-art{min-height:500px}.split,.footer-grid,.dimensions{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.hero h1{font-size:42px}h2{font-size:38px}.dimensions{justify-items:start}.team div{gap:12px}}
+  </style>
+</head>
+<body>
+  <nav class="wrap">
+    <a class="brand" href="#"><strong>Maison Plie</strong></a>
+    <div><a href="#unfold">Unfold</a><a href="#explore">Explore</a><a href="#colours">Colours</a><a href="#faq">Questions</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="kicker">The convertible handbag</span>
+      <p class="script">Maison Plie</p>
+      <h1>Unfold the <em>extraordinary.</em></h1>
+      <p>A vegan-leather handbag that folds into a slim 20 cm purse and opens flat into a 46 cm organiser with five zipped pockets.</p>
+      <a class="btn fill" href="#unfold">Unfold it yourself <span>→</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="bag-stage"><div class="strap"></div><div class="bag"><span class="monogram">MP</span></div></div>
+    </div>
+  </header>
+
+  <div class="marquee">Premium vegan leather ✦ Magnetic corners ✦ Gold chain strap ✦ One bag, two forms</div>
+
+  <section id="unfold" class="dark">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Try it</span><h2>Drag to unfold</h2>
+        <p>Four leather flaps rest over a zipped centre box. Unsnap the magnetic corners and they open out into triangle pockets.</p>
+        <div class="readout"><div><b id="size">46 cm</b><span>Fully open</span></div><div><b id="pockets">5</b><span>Zipped pockets</span></div></div>
+      </div>
+      <div class="diagram">
+        <div class="organiser" id="organiser">
+          <div class="pocket" style="--skew:-8deg"></div><div class="pocket center">MP</div><div class="pocket" style="--skew:8deg"></div>
+          <div class="pocket" style="--skew:-8deg"></div><div class="pocket" style="--skew:8deg"></div>
+        </div>
+        <input class="range" id="foldRange" type="range" min="0" max="100" value="100" aria-label="Unfold amount">
+      </div>
+    </div>
+  </section>
+
+  <section id="explore">
+    <div class="wrap">
+      <span class="kicker">Explore the bag</span><h2>Every detail does a job</h2>
+      <div class="features">
+        <article class="feature"><span>1</span><div><h3>Centre box zip</h3><p>Your phone stays secure and is one pull away.</p></div></article>
+        <article class="feature"><span>2</span><div><h3>Triangle pockets</h3><p>Four zipped corners keep small items separated.</p></div></article>
+        <article class="feature"><span>3</span><div><h3>Magnetic corners</h3><p>It folds and holds without buckles or fuss.</p></div></article>
+        <article class="feature"><span>4</span><div><h3>Gold chain strap</h3><p>Carry it by hand or wear it crossbody.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="colours" id="colours">
+    <div class="wrap split">
+      <div class="colour-box"><div class="colour-bag" id="colourBag"><span class="monogram">MP</span></div></div>
+      <div>
+        <span class="kicker">The colour room</span><h2 id="colourName">Burgundy</h2>
+        <p id="colourText">Our signature. Deep wine leather and gold, made for evenings that matter.</p>
+        <div class="swatches" aria-label="Choose a colour">
+          <button class="swatch active" style="background:#5b1426" data-name="Burgundy" data-bg="#3a0f1b" data-bag="#5b1426" aria-label="Burgundy"></button>
+          <button class="swatch" style="background:#1a1412" data-name="Black" data-bg="#121010" data-bag="#1a1412" aria-label="Black"></button>
+          <button class="swatch" style="background:#ebe2cf" data-name="Ivory" data-bg="#eee5d5" data-bag="#ebe2cf" aria-label="Ivory"></button>
+          <button class="swatch" style="background:#606c55" data-name="Sage" data-bg="#3d473a" data-bag="#606c55" aria-label="Sage"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap dimensions">
+      <div class="profile"><div class="profile-box"></div></div>
+      <div><span class="kicker">Measurements</span><h2>Small outside. Generous inside.</h2>
+        <h3>20 × 12 cm folded</h3><p>A 46 cm organiser opens flat, with a 22 cm zipped centre box and just 5 cm depth when folded.</p></div>
+    </div>
+  </section>
+
+  <section class="dark"><div class="wrap"><div style="text-align:center"><span class="kicker">Our philosophy</span><h2>One bag. Two forms. Zero compromise.</h2></div></div></section>
+
+  <section class="faq" id="faq"><div class="wrap split">
+    <div><span class="kicker">Questions</span><h2>Good to know</h2></div>
+    <div>
+      <details open><summary>What exactly is Maison Plie?</summary><p>A handbag with two forms: a slim purse and a flat organiser.</p></details>
+      <details><summary>How does it fold?</summary><p>Unsnap the magnetic corners, fold the four flaps over the centre box and let the magnets hold it shut.</p></details>
+      <details><summary>What fits inside?</summary><p>Your phone fits in the centre box. Earbuds, lipstick, keys and cards have their own pockets.</p></details>
+      <details><summary>What is it made of?</summary><p>Premium vegan leather with gold-tone zips and hardware.</p></details>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap"><div class="footer-grid"><div><p class="script" style="font-size:52px;color:#dba46e">Maison Plie</p><p style="color:#f6ecdcaa">The art of folding elegance.</p></div><div><div class="kicker">The maison</div><div class="team"><div><b>Vaanika</b><span>Content &amp; strategy</span></div><div><b>G Sreevalli</b><span>Visual design</span></div><div><b>Paridhi Sharma</b><span>Research</span></div><div><b>Devyani Rakhra</b><span>Image research</span></div><div><b>Asfiya A</b><span>Quality review</span></div></div></div></div><div class="copyright">Maison Plie · The convertible handbag</div></div></footer>
+
+  <script>
+    const range=document.getElementById('foldRange');
+    range.addEventListener('input',()=>{const v=+range.value/100;document.getElementById('size').textContent=Math.round(20+(46-20)*v)+' cm';document.getElementById('pockets').textContent=v>.55?'5':'1';document.getElementById('organiser').style.transform=`scale(${.72+.28*v})`});
+    document.querySelectorAll('.swatch').forEach(button=>{
+      button.addEventListener('click',()=>{
+        document.querySelectorAll('.swatch').forEach(b=>b.classList.remove('active'));button.classList.add('active');
+        document.querySelector('.colours').style.background=button.dataset.bg;
+        document.getElementById('colourName').textContent=button.dataset.name;
+        document.getElementById('colourBag').style.setProperty('--bag',button.dataset.bag);
+      });
+    });
+  </script>
+</body>
+</html>
