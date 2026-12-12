@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<!-- saved from url=(0121)file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#walk -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Maison Plié</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="./web_files/css2">
+<style>
+/* Layout: a two-tone maison. Espresso and champagne always share the screen (split hero, split bands),
+   cognac is the hardware colour. Every section is something to touch: walk, unfold, explore, recolour, flip. */
+:root{
+  --espresso:#17110f; --espresso-2:#241a16; --espresso-3:#33251f;
+  --champagne:#f1e6d4; --champagne-2:#e6d6bd; --champagne-3:#d8c3a2;
+  --cognac:#b8743f; --cognac-lt:#dba46e;
+  --bordeaux:#5b1426;
+  --ink:#1f1613; --ink-soft:#6f5b4f; --cream:#f6ecdc; --cream-soft:rgba(246,236,220,.72);
+  --hair-dk:rgba(31,22,19,.16); --hair-lt:rgba(246,236,220,.2);
+  --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-script:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;
+  --f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --gl:max(22px, env(safe-area-inset-left, 0px)); --gr:max(22px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--champagne);color:var(--ink);font:300 16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cognac);outline-offset:3px}
+.wrap{max-width:1260px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.kicker{font:500 .68rem/1.2 var(--f-body);letter-spacing:.36em;text-transform:uppercase;color:var(--cognac)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.script{font-family:var(--f-script);font-weight:400;line-height:1;letter-spacing:0}
+.sec{padding-block:clamp(84px,11vw,150px);position:relative}
+.dark{background:var(--espresso);color:var(--cream)}
+.dark .muted{color:var(--cream-soft)}
+.muted{color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;font:500 .7rem/1 var(--f-body);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;background:none;cursor:pointer;transition:background .35s,color .35s,border-color .35s,transform .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--cognac);border-color:var(--cognac);color:#fff}
+.btn.fill:hover{background:var(--espresso);border-color:var(--espresso)}
+.btn .arr{transition:transform .35s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* reveal: content is visible at rest; the class only plays an entrance */
+.rv.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.in{animation:none}.marquee-track{animation:none!important}}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--espresso)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:linear-gradient(90deg,rgba(241,230,212,.94) 50%,rgba(23,17,15,.94) 50%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.nav .brand img{width:44px}
+.nav .brand .script{font-size:2rem}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:400 .68rem/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.85;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--cognac-lt);transition:right .35s}
+.nav ul a:hover::after{right:0}
+.menu-btn{display:none;background:none;border:1px solid var(--hair-lt);color:var(--cream);padding:10px 14px;font:500 .66rem/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:70;background:var(--espresso);color:var(--cream);display:grid;align-content:center;justify-items:center;gap:22px;padding:max(24px,env(safe-area-inset-top,0px)) var(--gr) 24px var(--gl)}
+.drawer a{font:400 2rem/1.2 var(--f-display);text-decoration:none}
+.drawer button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:var(--gr);background:none;border:1px solid var(--hair-lt);color:var(--cream);padding:10px 14px;letter-spacing:.2em;font-size:.7rem;text-transform:uppercase;cursor:pointer}
+@media (max-width:860px){.nav ul{display:none}.menu-btn{display:inline-block;color:var(--ink);border-color:var(--hair-dk)}.nav{background:rgba(241,230,212,.95)}}
+
+/* hero: two tones at once */
+.hero{display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-l{background:var(--champagne);padding:clamp(56px,8vw,120px) clamp(24px,5vw,80px);padding-left:max(var(--gl),clamp(24px,5vw,80px));display:grid;align-content:center;gap:24px;min-width:0}
+.hero-r{background:var(--espresso);position:relative;display:grid;place-items:center;padding:clamp(40px,6vw,80px) var(--gr) clamp(40px,6vw,80px) clamp(20px,3vw,40px);min-width:0;perspective:1200px}
+.hero .script{font-size:clamp(4.2rem,9vw,8.4rem);color:var(--bordeaux);margin-left:-.04em}
+.hero h1{font-size:clamp(1.9rem,3.4vw,3rem);font-weight:400}
+.hero h1 em{font-style:italic;color:var(--cognac)}
+.hero .what{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;max-width:30em;padding:18px 0;border-block:1px solid var(--hair-dk)}
+.hero .what b{font:500 .66rem/1.6 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--cognac);padding-top:2px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.line{color:var(--ink)}
+.hero .btn.line:hover{background:var(--ink);color:var(--champagne)}
+.hero-card{position:relative;width:min(100%,560px);transform-style:preserve-3d;transition:transform .25s ease-out}
+.hero-card img{width:100%;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.hero-card::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(219,164,110,.45);transform:translateZ(-30px)}
+.hero-tag{position:absolute;right:-8px;bottom:-22px;background:var(--cognac);color:#fff;padding:14px 18px;transform:translateZ(40px);display:grid;gap:2px}
+.hero-tag b{font:400 1.6rem/1 var(--f-display)}
+.hero-tag span{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cognac);z-index:2}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--cognac),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-r{padding-bottom:70px}.scroll-cue{display:none}}
+
+/* marquee */
+.marquee{background:var(--cognac);color:#fff;overflow:hidden;white-space:nowrap;padding-block:16px}
+.marquee-track{display:inline-flex;gap:48px;animation:mq 32s linear infinite;padding-left:48px}
+.marquee span{font:italic 400 1.25rem/1 var(--f-display)}
+.marquee i{font-style:normal;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* walking scene */
+.walk{position:relative;height:420vh;background:var(--champagne)}
+.walk-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.walk-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + 92px);left:0;right:0;text-align:center;padding-inline:var(--gl) var(--gr);display:grid;gap:8px;justify-items:center;pointer-events:none}
+.walk-head .script{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--espresso)}
+.walk-cap{position:absolute;left:var(--gl);bottom:clamp(24px,5vh,56px);max-width:340px;background:rgba(23,17,15,.9);color:var(--cream);padding:22px 24px;display:grid;gap:8px;transition:opacity .45s,transform .45s}
+.walk-cap .t{font:400 2rem/1 var(--f-display);color:var(--cognac-lt);font-variant-numeric:tabular-nums}
+.walk-cap h3{color:var(--cream)}
+.walk-cap p{color:var(--cream-soft);font-size:.95rem}
+.walk-cap.swap{opacity:0;transform:translateY(10px)}
+.walk-prog{position:absolute;right:var(--gr);bottom:clamp(24px,5vh,56px);display:grid;gap:10px;justify-items:end}
+.walk-prog button{background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;font:500 .64rem/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:.45;transition:opacity .3s;padding:4px 0}
+.walk-prog button i{width:28px;height:1px;background:currentColor;transition:width .3s}
+.walk-prog button.on{opacity:1}
+.walk-prog button.on i{width:56px;background:var(--cognac)}
+@media (max-width:640px){.walk-cap{right:var(--gr);max-width:none;padding:18px 20px}.walk-prog{display:none}.walk-cap .t{font-size:1.6rem}}
+
+/* unfold */
+.unfold .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.unfold-copy{display:grid;gap:24px;min-width:0}
+.unfold-stage{position:relative;display:grid;gap:22px;justify-items:center;min-width:0}
+.unfold-stage svg{width:min(100%,460px);height:auto;overflow:visible}
+.slider{width:min(100%,460px);display:grid;gap:10px}
+.slider-top{display:flex;justify-content:space-between;font:500 .64rem/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--cream-soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(90deg,var(--cognac-lt) var(--v,100%),var(--hair-lt) var(--v,100%));outline-offset:8px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--cognac);border:4px solid var(--espresso);box-shadow:0 0 0 1px var(--cognac-lt)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cognac);border:4px solid var(--espresso);box-shadow:0 0 0 1px var(--cognac-lt)}
+.readout{display:flex;gap:28px;flex-wrap:wrap}
+.readout div{display:grid;gap:4px}
+.readout b{font:400 clamp(2.4rem,4vw,3.4rem)/1 var(--f-display);color:var(--cognac-lt);font-variant-numeric:tabular-nums}
+.readout span{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cream-soft)}
+.dark .btn{color:var(--cream)}
+.dark .btn:hover{background:var(--cream);color:var(--espresso)}
+@media (max-width:900px){.unfold .wrap{grid-template-columns:1fr}.unfold-stage{order:-1}}
+
+/* explore hotspots (split band: two tones) */
+.explore{background:linear-gradient(180deg,var(--champagne) 0 38%,var(--espresso) 38% 100%)}
+.explore .head{display:grid;gap:14px;margin-bottom:48px;max-width:720px}
+.explore-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:0;background:var(--espresso-2);box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.photo{position:relative;min-width:0}
+.photo img{width:100%;height:auto}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(219,164,110,.3);animation:pulse 2.2s ease-out infinite}
+.hs span{position:relative;width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--espresso);display:grid;place-items:center;font:500 .7rem/1 var(--f-body);transition:background .3s,color .3s,transform .3s}
+.hs[aria-pressed="true"] span{background:var(--cognac);color:#fff;transform:scale(1.15)}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.panel{padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:start;color:var(--cream);min-width:0}
+.panel figure{margin:0;aspect-ratio:16/8;overflow:hidden;max-width:100%}
+.panel figure img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.panel .idx{font:400 .7rem/1 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--cognac-lt)}
+.panel h3{font-size:clamp(1.7rem,2.6vw,2.2rem);color:var(--cream)}
+.panel p{color:var(--cream-soft)}
+.panel .why{border-top:1px solid var(--hair-lt);padding-top:16px;display:grid;gap:4px}
+.panel .why b{font:500 .64rem/1 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--cognac-lt)}
+.panel-nav{display:flex;gap:10px;margin-top:6px}
+.panel-nav button{width:46px;height:46px;border:1px solid var(--hair-lt);background:none;color:var(--cream);cursor:pointer;font-size:1.1rem;transition:background .3s,color .3s}
+.panel-nav button:hover{background:var(--cream);color:var(--espresso)}
+.fade{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.explore-grid{grid-template-columns:1fr}.explore{background:linear-gradient(180deg,var(--champagne) 0 22%,var(--espresso) 22% 100%)}}
+
+/* colour room */
+.room{transition:background-color .8s ease,color .8s ease;background:var(--room-bg,#3a0f1b);color:var(--room-fg,var(--cream))}
+.room .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.room-stage{position:relative;aspect-ratio:494/326;overflow:hidden;max-width:100%}
+.room-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.room-stage img.on{opacity:1;transform:none}
+.room-copy{display:grid;gap:22px;min-width:0}
+.room .kicker{color:var(--room-acc,var(--cognac-lt))}
+.room-name{font-size:clamp(3.6rem,7vw,6rem);color:var(--room-acc,var(--cognac-lt))}
+.room-copy p.mood{font:italic 400 1.3rem/1.5 var(--f-display);max-width:24em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border:1px solid currentColor;border-radius:40px;background:none;cursor:pointer;font:500 .66rem/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:.6;transition:opacity .3s,background .3s}
+.chip i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.chip[aria-checked="true"]{opacity:1;background:rgba(255,255,255,.08)}
+.room-count{font:400 .7rem/1 var(--f-body);letter-spacing:.3em;font-variant-numeric:tabular-nums;opacity:.7}
+@media (max-width:900px){.room .wrap{grid-template-columns:1fr}}
+
+/* dimensions */
+.dims .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.dims figure{margin:0;position:relative;width:min(300px,70vw)}
+.dims figure img{width:100%;height:auto}
+.dims figure .ruler{position:absolute;left:12%;right:12%;bottom:-26px;border-top:1px solid var(--cognac);display:flex;justify-content:center}
+.dims figure .ruler span{background:var(--champagne);padding:0 10px;margin-top:-10px;font:500 .72rem/1.4 var(--f-body);letter-spacing:.2em;color:var(--cognac)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--hair-dk);margin-block:26px 30px}
+.tabs button{background:none;border:0;padding:14px 4px;margin-right:22px;cursor:pointer;font:500 .68rem/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--cognac)}
+.tabpanel{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.tabpanel .big{font:400 clamp(4rem,9vw,7rem)/.9 var(--f-display);color:var(--bordeaux);font-variant-numeric:tabular-nums}
+.tabpanel .big small{font-size:.35em;color:var(--cognac)}
+.tabpanel p{max-width:26em}
+@media (max-width:820px){.dims .wrap{grid-template-columns:1fr;justify-items:center}.dims .wrap > div{justify-self:stretch}.tabpanel{grid-template-columns:1fr;gap:12px}}
+
+/* flip cards */
+.why .head{display:grid;gap:14px;text-align:center;justify-items:center;margin-bottom:56px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{perspective:1000px;background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:300px}
+.card-in{position:relative;width:100%;height:100%;min-height:300px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card[aria-pressed="true"] .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:28px;display:grid;align-content:space-between}
+.face.front{background:var(--espresso-2);border:1px solid var(--hair-lt)}
+.face.front .script{font-size:3.4rem;color:var(--cognac-lt)}
+.face.front h3{color:var(--cream);font-size:1.6rem}
+.face.front small{font:500 .62rem/1 var(--f-body);letter-spacing:.28em;text-transform:uppercase;color:var(--cream-soft)}
+.face.back{background:var(--cognac);color:#fff;transform:rotateY(180deg)}
+.face.back p{font:italic 400 1.35rem/1.45 var(--f-display)}
+.face.back small{font:500 .62rem/1 var(--f-body);letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.card,.card-in{min-height:240px}}
+
+/* quote, split tones */
+.quote{background:linear-gradient(90deg,var(--champagne) 50%,var(--champagne-2) 50%);text-align:center}
+.quote blockquote{margin:0 auto;max-width:18em;font:italic 400 clamp(2rem,4.4vw,3.6rem)/1.15 var(--f-display);text-wrap:balance}
+.quote blockquote span{color:var(--bordeaux)}
+.formula{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(30px,8vw,110px);margin-top:56px}
+.formula div{display:grid;justify-items:center;gap:6px}
+.formula b{font:400 clamp(3.6rem,7vw,5.6rem)/.9 var(--f-display);color:var(--cognac)}
+.formula span{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(36px,6vw,96px)}
+.story-head{display:grid;gap:16px;align-content:start;position:sticky;top:110px}
+.story ol{list-style:none;margin:0;padding:0 0 0 36px;position:relative;display:grid;gap:56px}
+.story ol::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--hair-lt)}
+.story ol .bar{position:absolute;left:6px;top:8px;width:1px;background:var(--cognac-lt);height:var(--fill,0%)}
+.story li{position:relative;display:grid;gap:8px}
+.story li::before{content:"";position:absolute;left:-36px;top:8px;width:13px;height:13px;transform:rotate(45deg);background:var(--espresso);border:1px solid var(--cognac-lt)}
+.story li .t{font:500 .66rem/1 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--cognac-lt)}
+.story li h3{font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--cream)}
+.story .born{font-size:clamp(2.6rem,5vw,3.8rem);color:var(--cognac-lt)}
+@media (max-width:860px){.story .wrap{grid-template-columns:1fr}.story-head{position:static}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,6vw,96px)}
+.faq details{border-bottom:1px solid var(--hair-dk)}
+.faq details:first-child{border-top:1px solid var(--hair-dk)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:24px;font:400 1.3rem/1.3 var(--f-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 1.6rem/1 var(--f-body);color:var(--cognac);transition:transform .35s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:24px;color:var(--ink-soft);max-width:38em}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:linear-gradient(90deg,var(--espresso) 50%,var(--espresso-2) 50%);color:var(--cream)}
+footer .top{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding-block:90px 60px}
+footer .brandcol{display:grid;gap:16px;align-content:start}
+footer .brandcol img{width:110px}
+footer .brandcol .script{font-size:3.6rem;color:var(--cognac-lt)}
+footer h4{margin:0 0 20px;font:500 .66rem/1 var(--f-body);letter-spacing:.32em;text-transform:uppercase;color:var(--cognac-lt)}
+.team{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.team li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair-lt);padding-bottom:12px;flex-wrap:wrap}
+.team b{font:400 1.15rem/1.2 var(--f-display)}
+.team span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-soft)}
+footer .bottom{border-top:1px solid var(--hair-lt);padding-block:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-soft)}
+@media (max-width:860px){footer .top{grid-template-columns:1fr}footer{background:var(--espresso)}}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#top"><img src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/logo.png" alt=""><span class="script">Maison Plié</span></a>
+    <ul>
+      <li><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#walk">A day with it</a></li>
+      <li><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#unfold">Unfold</a></li>
+      <li><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#explore">Explore</a></li>
+      <li><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#room">Colours</a></li>
+      <li><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#faq">Questions</a></li>
+    </ul>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</nav>
+<div class="drawer" id="drawer" hidden="">
+  <button type="button" id="closeBtn">Close</button>
+  <a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#walk">A day with it</a><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#unfold">Unfold</a><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#explore">Explore</a><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#room">Colours</a><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#dims">Sizes</a><a href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#faq">Questions</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-l">
+    <span class="kicker">Maison Plié · The convertible handbag</span>
+    <p class="script">Maison Plié</p>
+    <h1>Unfold the <em>extraordinary.</em></h1>
+    <div class="what"><b>What it is</b><p class="muted">A vegan-leather handbag that folds into a slim 20 cm purse and opens flat into a 46 cm organiser with five zipped pockets.</p></div>
+    <div class="btns">
+      <a class="btn fill" href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#unfold">Unfold it yourself <span class="arr">→</span></a>
+      <a class="btn line" href="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/index.html#room">Choose a colour</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-card" id="heroCard" style="">
+      <img src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/hero-bag.jpg" alt="Maison Plié folded into a burgundy envelope purse with the gold MP monogram">
+      <div class="hero-tag"><b>2 in 1</b><span>Purse · Organiser</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Premium vegan leather</span><i>✦</i><span>Magnetic corners</span><i>✦</i><span>Gold chain strap</span><i>✦</i><span>Four triangle pockets</span><i>✦</i><span>One bag, two forms</span><i>✦</i>
+  <span>Premium vegan leather</span><i>✦</i><span>Magnetic corners</span><i>✦</i><span>Gold chain strap</span><i>✦</i><span>Four triangle pockets</span><i>✦</i><span>One bag, two forms</span><i>✦</i>
+</div></div>
+
+<section class="walk" id="walk" aria-label="A day with Maison Plié">
+  <div class="walk-stick">
+    <canvas id="walkCanvas" aria-hidden="true" width="1885" height="879"></canvas>
+    <div class="walk-head" style=""><span class="kicker">Keep scrolling</span><p class="script" style="">A day with Maison Plié</p></div>
+    <div class="walk-cap" id="walkCap" aria-live="polite">
+      <span class="t" id="capT">09:00</span>
+      <h3 id="capH">On the way to work</h3>
+      <p id="capP">Folded into a slim purse on its gold chain. Phone, keys and cards ride in their own pockets.</p>
+    </div>
+    <div class="walk-prog" id="walkProg">
+      <button type="button" class="on" data-i="0">Morning <i></i></button>
+      <button type="button" data-i="1" class="">Afternoon <i></i></button>
+      <button type="button" data-i="2" class="">Evening <i></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark unfold" id="unfold">
+  <div class="wrap">
+    <div class="unfold-copy rv in">
+      <span class="kicker">Try it</span>
+      <h2>Drag to unfold</h2>
+      <p class="muted">Four leather flaps rest over a zipped centre box. Unsnap the magnetic corners and they open out into triangle pockets, so everything you carry lies flat in front of you.</p>
+      <div class="readout">
+        <div><b id="roSize">46 cm</b><span id="roLbl">Fully open</span></div>
+        <div><b id="roPk">5</b><span>Zipped pockets in view</span></div>
+      </div>
+      <div><button class="btn" type="button" id="playFold">Play the fold <span class="arr">↻</span></button></div>
+    </div>
+    <div class="unfold-stage">
+      <svg viewBox="-260 -260 520 520" id="foldSvg" role="img" aria-label="Diagram of the bag folding and unfolding">
+        <defs>
+          <lineargradient id="lea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1a2e"></stop><stop offset="1" stop-color="#4a0f1f"></stop></lineargradient>
+          <lineargradient id="lea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57142a"></stop><stop offset="1" stop-color="#3a0b18"></stop></lineargradient>
+          <radialgradient id="stud"><stop offset="0" stop-color="#fbe7b0"></stop><stop offset=".6" stop-color="#c79a4e"></stop><stop offset="1" stop-color="#7d5622"></stop></radialgradient>
+        </defs>
+        <rect x="-130" y="-130" width="260" height="260" fill="#b49b84"></rect>
+        <rect x="-120" y="-120" width="240" height="240" fill="none" stroke="#e1cdb2" stroke-dasharray="6 5" stroke-width="1.5"></rect>
+        <rect x="-82" y="-46" width="164" height="92" rx="6" fill="url(#lea)"></rect>
+        <line x1="-66" y1="26" x2="66" y2="26" stroke="#d9b06a" stroke-width="3" stroke-linecap="round"></line>
+        <text x="0" y="-6" text-anchor="middle" fill="#d9b06a" font-family="Bodoni Moda, Georgia, serif" font-size="22">MP</text>
+        <g id="flaps"><g transform="rotate(0)"><polygon class="f" fill="url(#lea)" points="-130,-130 130,-130 0,-260"></polygon><polyline class="st" fill="none" stroke="#d9b06a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8" points="-106.6,-136 106.6,-136 0,-236.6"></polyline><line class="zp" stroke="#d9b06a" stroke-width="3" stroke-linecap="round" x1="-60" x2="60" y1="-169" y2="-169" opacity="1"></line><circle class="sd" r="7" fill="url(#stud)" cx="0" cy="-247"></circle></g><g transform="rotate(90)"><polygon class="f" fill="url(#lea)" points="-130,-130 130,-130 0,-260"></polygon><polyline class="st" fill="none" stroke="#d9b06a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8" points="-106.6,-136 106.6,-136 0,-236.6"></polyline><line class="zp" stroke="#d9b06a" stroke-width="3" stroke-linecap="round" x1="-60" x2="60" y1="-169" y2="-169" opacity="1"></line><circle class="sd" r="7" fill="url(#stud)" cx="0" cy="-247"></circle></g><g transform="rotate(180)"><polygon class="f" fill="url(#lea)" points="-130,-130 130,-130 0,-260"></polygon><polyline class="st" fill="none" stroke="#d9b06a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8" points="-106.6,-136 106.6,-136 0,-236.6"></polyline><line class="zp" stroke="#d9b06a" stroke-width="3" stroke-linecap="round" x1="-60" x2="60" y1="-169" y2="-169" opacity="1"></line><circle class="sd" r="7" fill="url(#stud)" cx="0" cy="-247"></circle></g><g transform="rotate(270)"><polygon class="f" fill="url(#lea)" points="-130,-130 130,-130 0,-260"></polygon><polyline class="st" fill="none" stroke="#d9b06a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8" points="-106.6,-136 106.6,-136 0,-236.6"></polyline><line class="zp" stroke="#d9b06a" stroke-width="3" stroke-linecap="round" x1="-60" x2="60" y1="-169" y2="-169" opacity="1"></line><circle class="sd" r="7" fill="url(#stud)" cx="0" cy="-247"></circle></g></g>
+      </svg>
+      <div class="slider">
+        <div class="slider-top"><span>Folded purse</span><span>Open organiser</span></div>
+        <input type="range" id="foldRange" min="0" max="100" value="100" aria-label="Unfold amount" style="--v: 100%;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec explore" id="explore">
+  <div class="wrap">
+    <div class="head rv in">
+      <span class="kicker">Explore the bag</span>
+      <h2>Tap a point to look closer</h2>
+      <p class="muted">Every detail on Maison Plié does a job. Open the bag and see how each one works.</p>
+    </div>
+    <div class="explore-grid rv in">
+      <div class="photo">
+        <img src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/open-clean.jpg" alt="Maison Plié fully unfolded on marble, showing four triangle zip pockets around the centre box">
+        <button class="hs" type="button" style="left:66%;top:52%" data-i="0" aria-pressed="true" aria-label="Centre box zip"><span>1</span></button>
+        <button class="hs" type="button" style="left:20%;top:51%" data-i="1" aria-pressed="false" aria-label="Triangle pocket zips"><span>2</span></button>
+        <button class="hs" type="button" style="left:93.4%;top:47.8%" data-i="2" aria-pressed="false" aria-label="Magnetic corners"><span>3</span></button>
+        <button class="hs" type="button" style="left:53%;top:79%" data-i="3" aria-pressed="false" aria-label="Inner pockets"><span>4</span></button>
+      </div>
+      <div class="panel fade" id="panel" aria-live="polite">
+        <figure><img id="pImg" src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/detail-centre-zip.jpg" alt="Gold zip on the centre box"></figure>
+        <span class="idx" id="pIdx">Detail 1 of 4</span>
+        <h3 id="pH">Centre box zip</h3>
+        <p id="pP">The zipped box at the heart of the bag holds the things you reach for most.</p>
+        <div class="why"><b>What it does for you</b><p id="pW">Your phone stays secure and is one pull away.</p></div>
+        <div class="panel-nav"><button type="button" id="pPrev" aria-label="Previous detail">←</button><button type="button" id="pNext" aria-label="Next detail">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec room" id="room" style="--room-bg: #3d473a; --room-fg: #eef0e6; --room-acc: #e0c58f;">
+  <div class="wrap">
+    <div class="room-stage rv in" id="roomStage">
+      <img class="" data-c="0" src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/burgundy.jpg" alt="Maison Plié in Burgundy with gold chain">
+      <img data-c="1" src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/black.jpg" alt="Maison Plié in Black with gold chain" class="">
+      <img data-c="2" src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/ivory.jpg" alt="Maison Plié in Ivory with gold chain" class="">
+      <img data-c="3" src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/sage.jpg" alt="Maison Plié in Sage Green with gold chain" class="on">
+    </div>
+    <div class="room-copy rv in">
+      <span class="kicker">The colour room · <span class="room-count" id="roomCount">04 / 04</span></span>
+      <p class="script room-name" id="roomName">Sage</p>
+      <p class="mood" id="roomMood">A calm, muted green with warm gold accents, easy to wear every day.</p>
+      <div class="chips" role="radiogroup" aria-label="Colour">
+        <button class="chip" role="radio" aria-checked="false" data-c="0" id="c0" tabindex="-1"><i style="background:#5b1426"></i>Burgundy</button>
+        <button class="chip" role="radio" aria-checked="false" data-c="1" id="c1" tabindex="-1"><i style="background:#1a1412"></i>Black</button>
+        <button class="chip" role="radio" aria-checked="false" data-c="2" id="c2" tabindex="-1"><i style="background:#ebe2cf"></i>Ivory</button>
+        <button class="chip" role="radio" aria-checked="true" data-c="3" id="c3" tabindex="0"><i style="background:#606c55"></i>Sage</button>
+      </div>
+      <p style="font-size:.85rem;opacity:.7">The whole room changes with your choice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dims" id="dims">
+  <div class="wrap">
+    <figure class="rv in"><img src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/profile.jpg" alt="Side view of the folded purse showing its slim depth"><div class="ruler"><span>5 cm</span></div></figure>
+    <div class="rv in">
+      <span class="kicker">Measurements</span>
+      <h2>Small outside. Generous inside.</h2>
+      <div class="tabs" role="tablist" aria-label="Measurements">
+        <button role="tab" aria-selected="true" aria-controls="tp" id="tb0" data-i="0" tabindex="0">Folded</button>
+        <button role="tab" aria-selected="false" aria-controls="tp" id="tb1" data-i="1" tabindex="-1">Open</button>
+        <button role="tab" aria-selected="false" aria-controls="tp" id="tb2" data-i="2" tabindex="-1">Profile</button>
+        <button role="tab" aria-selected="false" aria-controls="tp" id="tb3" data-i="3" tabindex="-1">Centre box</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tp" aria-labelledby="tb0">
+        <p class="big" id="tBig">20<small> cm</small></p>
+        <p class="muted" id="tTxt">Folded, the bag is a 20 × 12 cm purse (7.9 × 4.7 in). It sits neatly in the hand or hangs from its gold chain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark why">
+  <div class="wrap">
+    <div class="head rv in">
+      <span class="kicker">Why Maison Plié</span>
+      <h2>Four reasons, one bag</h2>
+      <p class="muted">Tap a card to turn it over.</p>
+    </div>
+    <div class="cards">
+      <button class="card rv in" type="button" aria-pressed="true"><div class="card-in">
+        <div class="face front"><span class="script">Unique</span><div><h3>A new concept</h3><small>Tap to turn</small></div></div>
+        <div class="face back"><p>A foldable design unlike a traditional handbag.</p><small>Unique concept</small></div>
+      </div></button>
+      <button class="card rv in" type="button" aria-pressed="true"><div class="card-in">
+        <div class="face front"><span class="script">Versatile</span><div><h3>Two uses</h3><small>Tap to turn</small></div></div>
+        <div class="face back"><p>It works as both an organiser and a handbag.</p><small>Multi-purpose</small></div>
+      </div></button>
+      <button class="card rv in" type="button" aria-pressed="true"><div class="card-in">
+        <div class="face front"><span class="script">Considered</span><div><h3>Nothing wasted</h3><small>Tap to turn</small></div></div>
+        <div class="face back"><p>Every compartment has a purpose.</p><small>Thoughtful design</small></div>
+      </div></button>
+      <button class="card rv in" type="button" aria-pressed="true"><div class="card-in">
+        <div class="face front"><span class="script">Distinctive</span><div><h3>Instantly known</h3><small>Tap to turn</small></div></div>
+        <div class="face back"><p>Rich colour and gold details create a memorable identity.</p><small>Distinctive style</small></div>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec quote">
+  <div class="wrap rv in">
+    <span class="kicker">Our philosophy</span>
+    <blockquote style="margin-top:22px">“Why settle for an ordinary handbag when one design can offer <span>two possibilities?</span>”</blockquote>
+    <div class="formula"><div><b>1</b><span>Bag</span></div><div><b>2</b><span>Forms</span></div><div><b>0</b><span>Compromise</span></div></div>
+  </div>
+</section>
+
+<section class="sec dark story" id="story">
+  <div class="wrap">
+    <div class="story-head rv in">
+      <span class="kicker">How it began</span>
+      <h2>From an ordinary handbag to an extraordinary fold</h2>
+    </div>
+    <ol id="storyList">
+      <span class="bar" id="storyBar" style="--fill: 0%; height: 0px;"></span>
+      <li class="rv in"><span class="t">Chapter one</span><h3>Beyond ordinary</h3><p class="muted">We wanted to move beyond an ordinary handbag.</p></li>
+      <li class="rv in"><span class="t">Chapter two</span><h3>Two movements</h3><p class="muted">We imagined a design that could fold and unfold.</p></li>
+      <li class="rv in"><span class="t">Chapter three</span><h3>Fashion meets storage</h3><p class="muted">We focused on combining fashion with smart storage.</p></li>
+      <li class="rv in"><span class="t">Chapter four</span><h3>Easier carrying</h3><p class="muted">Our inspiration: make everyday carrying easier and more stylish.</p></li>
+      <li class="rv in"><p class="script born">and Maison Plié was born</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="rv in" style="display:grid;gap:16px;align-content:start">
+      <span class="kicker">Questions</span>
+      <h2>Good to know</h2>
+      <p class="muted">Everything about how Maison Plié works, in one place.</p>
+    </div>
+    <div class="rv in">
+      <details><summary>What exactly is Maison Plié?</summary><p>A handbag with two forms. Closed, it is a slim purse you carry by hand or on the chain. Open, it lies flat as an organiser with triangle pockets around a zipped centre box.</p></details>
+      <details><summary>How does it fold?</summary><p>Unsnap the magnetic corners and the four flaps open out. Fold them back over the centre box and the magnets hold it shut. Our plan is a fold-guide card with a QR video in every bag.</p></details>
+      <details><summary>What fits inside?</summary><p>Your phone goes in the centre box. Earbuds, lipstick, keys and cards each get their own triangle pocket, so nothing gets mixed together.</p></details>
+      <details><summary>What is it made of?</summary><p>Premium vegan leather with a suede-finish interior, gold-tone zips, magnetic corner studs and a gold chain strap.</p></details>
+      <details><summary>Who is it for?</summary><p>Style seekers, organised minds and anyone who wants a versatile bag. It suits everyday outings, shopping trips, casual gatherings and special occasions.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brandcol">
+        <img src="file:///C:/Users/moham/AppData/Local/Temp/451b445c-2226-48cf-b3df-37ed22c999f8_Maison%20Pli%C3%A9.zip.9f8/logo.png" alt="Maison Plié monogram">
+        <p class="script">Maison Plié</p>
+        <p style="color:var(--cream-soft);max-width:26em">Our promise: to turn an everyday accessory into something more creative, useful and unforgettable.</p>
+      </div>
+      <div>
+        <h4>The maison</h4>
+        <ul class="team">
+          <li><b>Vaanika</b><span>Content &amp; strategy</span></li>
+          <li><b>G Sreevalli</b><span>Visual storytelling &amp; design</span></li>
+          <li><b>Paridhi Sharma</b><span>Research</span></li>
+          <li><b>Devyani Rakhra</b><span>Prompts &amp; image research</span></li>
+          <li><b>Asfiya A</b><span>Quality &amp; design review</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom"><span>Maison Plié</span><span>The art of folding elegance</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp=function(x,a,b){return Math.max(a,Math.min(b,x))};
+function lerp(a,b,t){return a+(b-a)*t}
+function mix(c1,c2,t){var a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);
+  var r=Math.round(lerp(a>>16,b>>16,t)),g=Math.round(lerp(a>>8&255,b>>8&255,t)),bl=Math.round(lerp(a&255,b&255,t));
+  return 'rgb('+r+','+g+','+bl+')'}
+
+/* menu */
+var drawer=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
+mb.onclick=function(){drawer.hidden=false;mb.setAttribute('aria-expanded','true')};
+function closeD(){drawer.hidden=true;mb.setAttribute('aria-expanded','false')}
+document.getElementById('closeBtn').onclick=closeD;
+drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeD)});
+
+/* reveal */
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+}
+
+/* hero tilt */
+var hc=document.getElementById('heroCard'),hr=document.querySelector('.hero-r');
+if(!reduce){hr.addEventListener('pointermove',function(e){var r=hr.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hc.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
+hr.addEventListener('pointerleave',function(){hc.style.transform=''});}
+
+/* ---------- walking scene ---------- */
+var cv=document.getElementById('walkCanvas'),ctx=cv.getContext('2d'),walk=document.getElementById('walk');
+var W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;}
+// seeded buildings
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function makeRow(seed,n,minW,maxW,minH,maxH){var r=rnd(seed),a=[],x=0;for(var i=0;i<n;i++){var w=lerp(minW,maxW,r()),h=lerp(minH,maxH,r());a.push({x:x,w:w,h:h,roof:r()<.7,chim:r(),win:r()});x+=w+lerp(0,8,r());}return {b:a,period:x}}
+var far=makeRow(11,22,60,130,.18,.34),near=makeRow(29,16,110,190,.26,.44);
+var CH=[
+ {t:'09:00',h:'On the way to work',p:'Folded into a slim purse on its gold chain. Phone, keys and cards ride in their own pockets.'},
+ {t:'13:00',h:'Lunch in the city',p:'Unsnap the corners and the whole bag opens flat on the table. Everything is in view, nothing is lost.'},
+ {t:'19:00',h:'Into the evening',p:'Five centimetres slim and finished in gold, it moves straight from desk to dinner.'}
+];
+var walkHead=document.querySelector('.walk-head');var capEl=document.getElementById('walkCap'),cur=0,progBtns=[].slice.call(document.querySelectorAll('#walkProg button'));
+function setCap(i){if(i===cur)return;cur=i;capEl.classList.add('swap');setTimeout(function(){document.getElementById('capT').textContent=CH[i].t;document.getElementById('capH').textContent=CH[i].h;document.getElementById('capP').textContent=CH[i].p;capEl.classList.remove('swap')},260);progBtns.forEach(function(b,j){b.classList.toggle('on',j===i)});}
+progBtns.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;var top=walk.offsetTop+(walk.offsetHeight-innerHeight)*((i+.5)/3);window.scrollTo({top:top,behavior:reduce?'auto':'smooth'})})});
+
+function skyAt(p){
+  var stops=[[0,'#f4e8d6','#ead6bb'],[.45,'#f2dcc0','#e3b893'],[.75,'#e0a985','#a5606a'],[1,'#6b3446','#2a1720']];
+  for(var i=0;i<stops.length-1;i++){if(p<=stops[i+1][0]){var t=(p-stops[i][0])/(stops[i+1][0]-stops[i][0]);return [mix(stops[i][1],stops[i+1][1],t),mix(stops[i][2],stops[i+1][2],t)]}}
+  return [stops[3][1],stops[3][2]];
+}
+function drawRow(row,off,base,hFrac,col,winCol,winAlpha,night){
+  var per=row.period,start=-((off%per)+per)%per;
+  for(var k=start-per;k<W+per;k+=per){
+    row.b.forEach(function(b){
+      var x=k+b.x;if(x>W||x+b.w<0)return;var h=b.h*H*hFrac,y=base-h;
+      ctx.fillStyle=col;ctx.fillRect(x,y,b.w,h);
+      if(b.roof){ctx.beginPath();ctx.moveTo(x-2,y);ctx.lineTo(x+b.w*.12,y-h*.12);ctx.lineTo(x+b.w*.88,y-h*.12);ctx.lineTo(x+b.w+2,y);ctx.fill();
+        if(b.chim>.4){ctx.fillRect(x+b.w*(.2+b.chim*.5),y-h*.18,b.w*.07,h*.08)}}
+      if(winAlpha>0){ctx.fillStyle=winCol;ctx.globalAlpha=winAlpha;var cols=Math.max(2,Math.floor(b.w/26)),rows=Math.max(2,Math.floor(h/34));
+        for(var c=0;c<cols;c++)for(var r=0;r<rows-1;r++){var lit=night?((c*7+r*13+Math.floor(b.win*10))%3!==0):true;if(!lit)continue;ctx.fillRect(x+b.w*(c+.3)/cols,y+8+r*(h/rows),b.w/cols*.4,h/rows*.45)}
+        ctx.globalAlpha=1}
+    });
+  }
+}
+function limb(x1,y1,x2,y2,w,col){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function drawFigure(cx,ground,s,ph,night){
+  var A=.44,L1=24*s,L2=23*s,U1=16*s,U2=15*s;
+  var bob=-Math.abs(Math.cos(ph))*1.6*s+1.2*s;
+  var hipY=ground-(L1+L2+6.5*s)+bob, hipX=cx;
+  var skin='#c99474',dark='#140e0c',coat='#1c1411',coatHi='#3a2a23',hair='#2a1a14';
+  function leg(phi,isFar){
+    var th=A*Math.sin(phi),kn=(.08+.85*Math.pow(Math.max(0,Math.cos(phi)),2));
+    var kx=hipX+L1*Math.sin(th),ky=hipY+L1*Math.cos(th);var sh=th-kn;
+    var ax=kx+L2*Math.sin(sh),ay=ky+L2*Math.cos(sh);
+    var col=isFar?'#a8765c':skin;
+    limb(hipX,hipY,kx,ky,5.2*s,col);limb(kx,ky,ax,ay,3.6*s,col);
+    // shoe: heel + pointed toe
+    var fa=sh+Math.PI/2-.35; var tx=ax+8.5*s*Math.sin(fa),ty=ay+8.5*s*Math.cos(fa);
+    ctx.fillStyle=isFar?'#2a1d18':dark;ctx.beginPath();ctx.moveTo(ax-1.6*s,ay-1.2*s);ctx.lineTo(tx,ty);ctx.lineTo(tx-1.2*s,ty+1.2*s);ctx.lineTo(ax+.5*s,ay+2.4*s);ctx.closePath();ctx.fill();
+    limb(ax-.6*s,ay+1.6*s,ax-1.4*s,ay+6.2*s,1.1*s,isFar?'#2a1d18':dark);
+    return {th:th};
+  }
+  var shX=hipX+3*s,shY=hipY-30*s;
+  function arm(ang,col,handCol){var ex=shX+U1*Math.sin(ang),ey=shY+U1*Math.cos(ang);var fa=ang+.28+.12*Math.sin(ang*2);var hx=ex+U2*Math.sin(fa),hy=ey+U2*Math.cos(fa);
+    limb(shX,shY,ex,ey,5*s,col);limb(ex,ey,hx,hy,4.2*s,col);ctx.fillStyle=handCol;ctx.beginPath();ctx.arc(hx,hy,2.1*s,0,7);ctx.fill();return {x:hx,y:hy}}
+  var farPh=ph+Math.PI;
+  arm(.38*Math.sin(farPh+Math.PI),'#2c201b','#a8765c');
+  var fl=leg(farPh,true);
+  var nl=leg(ph,false);
+  // coat
+  var hemY=hipY+22*s, swayF=Math.max(fl.th,nl.th), swayB=Math.min(fl.th,nl.th);
+  ctx.fillStyle=coat;ctx.beginPath();
+  ctx.moveTo(shX-6.5*s,shY+1*s);
+  ctx.quadraticCurveTo(shX+1*s,shY-3*s,shX+7.5*s,shY+1*s);
+  ctx.quadraticCurveTo(hipX+8*s,hipY-16*s,hipX+5.8*s,hipY-11*s);
+  ctx.quadraticCurveTo(hipX+9*s,hipY,hipX+12*s+swayF*14*s,hemY);
+  ctx.lineTo(hipX-11*s+swayB*12*s,hemY+1.5*s);
+  ctx.quadraticCurveTo(hipX-9*s,hipY,hipX-5.2*s,hipY-11*s);
+  ctx.quadraticCurveTo(hipX-7.5*s,hipY-18*s,shX-6.5*s,shY+1*s);
+  ctx.closePath();ctx.fill();
+  // belt + lapel highlight
+  ctx.fillStyle=coatHi;ctx.fillRect(hipX-5.6*s,hipY-12.5*s,11.8*s,2*s);
+  ctx.strokeStyle=coatHi;ctx.lineWidth=.8*s;ctx.beginPath();ctx.moveTo(shX+5*s,shY+2*s);ctx.lineTo(hipX+4*s,hipY-12*s);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(hipX+4.5*s,hipY-10*s);ctx.lineTo(hipX+9*s+swayF*10*s,hemY);ctx.stroke();
+  // neck + head
+  limb(shX+1*s,shY-1*s,shX+2*s,shY-6*s,3.2*s,skin);
+  var hx=shX+3*s,hy=shY-11*s;
+  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx,hy,4.6*s,5.6*s,.15,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(hx+4*s,hy-1*s);ctx.lineTo(hx+5.8*s,hy+1.2*s);ctx.lineTo(hx+4*s,hy+1.8*s);ctx.fill();
+  ctx.fillStyle=hair;ctx.beginPath();ctx.ellipse(hx-1.2*s,hy-1.8*s,5*s,4.6*s,.2,Math.PI*.85,Math.PI*2.1);ctx.fill();
+  ctx.beginPath();ctx.arc(hx-5*s,hy-1*s,2.9*s,0,7);ctx.fill();
+  ctx.fillStyle=dark;ctx.fillRect(hx+1.2*s,hy-1.3*s,4.2*s,1.5*s);
+  // near arm holding the bag
+  var hand=arm(-.2*Math.sin(ph)+.05,coat,skin);
+  var sw=.22*Math.sin(ph-.9);
+  ctx.save();ctx.translate(hand.x,hand.y);ctx.rotate(-sw);
+  ctx.strokeStyle='#d9b06a';ctx.lineWidth=.9*s;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-6*s,8*s);ctx.moveTo(0,0);ctx.lineTo(6*s,8*s);ctx.stroke();
+  var bw=17*s,bh=10*s,bx=-bw/2,by=8*s;
+  var g=ctx.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#7a1f34');g.addColorStop(1,'#4a0f1f');
+  ctx.fillStyle=g;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,1.4*s);else ctx.rect(bx,by,bw,bh);ctx.fill();
+  ctx.strokeStyle='#d9b06a';ctx.lineWidth=.7*s;ctx.beginPath();ctx.moveTo(bx+.8*s,by+.8*s);ctx.lineTo(0,by+bh*.62);ctx.lineTo(bx+bw-.8*s,by+.8*s);ctx.stroke();
+  ctx.fillStyle='#e7c27c';ctx.beginPath();ctx.arc(0,by+bh*.4,1.2*s,0,7);ctx.fill();
+  if(night){ctx.globalAlpha=.25;ctx.fillStyle='#ffd99a';ctx.beginPath();ctx.arc(0,by+bh*.5,10*s,0,7);ctx.fill();ctx.globalAlpha=1}
+  ctx.restore();
+}
+function render(){
+  var r=walk.getBoundingClientRect(),total=walk.offsetHeight-innerHeight;
+  var p=clamp(-r.top/Math.max(1,total),0,1);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var sky=skyAt(p),ground=W<640?H*.68:H*.84,night=p>.78;
+  var g=ctx.createLinearGradient(0,0,0,ground);g.addColorStop(0,sky[0]);g.addColorStop(1,sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // sun / moon
+  var sx=lerp(W*.15,W*.88,p),sy=H*.62-Math.sin(p*Math.PI)*H*.34;
+  ctx.fillStyle=p<.8?'rgba(255,240,215,.85)':'rgba(255,236,200,.9)';ctx.beginPath();ctx.arc(sx,sy,Math.min(W,H)*.05,0,7);ctx.fill();
+  var s=Math.min(H*.0055,W*.009);
+  var stride=(47*s)*.44*(2/Math.PI)*2; // ground travel per radian (approx, both legs)
+  var cycles=9, ph=p*cycles*Math.PI*2, off=ph*stride/2;
+  drawRow(far,off*.25,ground-H*.02,1,mix('#cdb59a','#4a2a33',p),'#fff2d6',night?.5:.15,night);
+  drawRow(near,off*.5,ground,1.15,mix('#a98c74','#2d1a1f',p),'#ffd58a',night?.85:.12,night);
+  // lamps
+  var per=360,st=-((off*.85)%per+per)%per;
+  for(var x=st;x<W+per;x+=per){ctx.fillStyle=mix('#5a463c','#1a100e',p);ctx.fillRect(x,ground-H*.36,3,H*.36);ctx.fillRect(x-10,ground-H*.36,23,4);
+    ctx.beginPath();ctx.moveTo(x-8,ground-H*.36+4);ctx.lineTo(x+11,ground-H*.36+4);ctx.lineTo(x+7,ground-H*.36+20);ctx.lineTo(x-4,ground-H*.36+20);ctx.fill();
+    if(p>.6){ctx.globalAlpha=clamp((p-.6)*3,0,1)*.55;var lg=ctx.createRadialGradient(x+1.5,ground-H*.33,2,x+1.5,ground-H*.33,90);lg.addColorStop(0,'#ffd88f');lg.addColorStop(1,'rgba(255,216,143,0)');ctx.fillStyle=lg;ctx.fillRect(x-90,ground-H*.33-90,180,180);ctx.globalAlpha=1}}
+  // pavement
+  ctx.fillStyle=mix('#d9c3a5','#3b2627',p);ctx.fillRect(0,ground,W,H-ground);
+  ctx.strokeStyle=mix('#c4ab8b','#2a1a1c',p);ctx.lineWidth=1;var tp=70*s/3,ts=-((off)%tp+tp)%tp;
+  for(var t=ts;t<W;t+=tp){ctx.beginPath();ctx.moveTo(t,ground);ctx.lineTo(t-30,H);ctx.stroke()}
+  ctx.fillStyle=mix('#c9b08e','#2a1a1c',p);ctx.fillRect(0,ground,W,3);
+  // shadow + figure
+  var cx=W*.5;ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx+4*s,ground+2,22*s,3.2*s,0,0,7);ctx.fill();
+  drawFigure(cx,ground,s,ph,night);
+  setCap(p<.36?0:p<.7?1:2);
+  walkHead.style.color=p>.72?'#f6ecdc':'';walkHead.querySelector('.script').style.color=p>.72?'#f6ecdc':'';
+}
+var ticking=false;function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;render();storyFill()})}}
+size();render();
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',function(){size();render()});
+
+/* ---------- unfold diagram ---------- */
+var flapsG=document.getElementById('flaps'),range=document.getElementById('foldRange');
+var SVGNS='http://www.w3.org/2000/svg';
+var flaps=[0,1,2,3].map(function(i){var g=document.createElementNS(SVGNS,'g');g.setAttribute('transform','rotate('+(i*90)+')');
+  g.innerHTML='<polygon class="f" fill="url(#lea)"/><polyline class="st" fill="none" stroke="#d9b06a" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8"/><line class="zp" stroke="#d9b06a" stroke-width="3" stroke-linecap="round"/><circle class="sd" r="7" fill="url(#stud)"/>';
+  flapsG.appendChild(g);return g});
+function setFold(v){ // v 0 folded .. 1 open
+  var h=130*(2*v-1); // apex offset from edge outward (negative = over centre)
+  var order=[];
+  flaps.forEach(function(g,i){
+    var e=-130, ax=0, ay=e-h; // flap on top edge, apex y
+    g.querySelector('.f').setAttribute('points','-130,-130 130,-130 '+ax+','+ay);
+    g.querySelector('.f').setAttribute('fill',h<0?'url(#lea2)':'url(#lea)');
+    var k=.82;g.querySelector('.st').setAttribute('points',(-130*k)+','+(-130-(h>0?6:-6))+' '+(130*k)+','+(-130-(h>0?6:-6))+' 0,'+(e-h*k));
+    var zy=e-h*.3;g.querySelector('.zp').setAttribute('x1',-60);g.querySelector('.zp').setAttribute('x2',60);g.querySelector('.zp').setAttribute('y1',zy);g.querySelector('.zp').setAttribute('y2',zy);
+    g.querySelector('.zp').setAttribute('opacity',v>.5?1:0);
+    var sd=g.querySelector('.sd');sd.setAttribute('cx',0);sd.setAttribute('cy',e-h*.9);sd.setAttribute('r',7*Math.max(.35,Math.abs(2*v-1)));
+  });
+  var cm=Math.round(lerp(20,46,v));
+  document.getElementById('roSize').textContent=cm+' cm';
+  document.getElementById('roLbl').textContent=v<.08?'Folded purse':v>.92?'Fully open':'Unfolding';
+  document.getElementById('roPk').textContent=v>.6?5:v>.3?1:0;
+  range.style.setProperty('--v',(v*100)+'%');
+}
+range.addEventListener('input',function(){setFold(range.value/100)});
+setFold(1);
+var playing=false;
+document.getElementById('playFold').addEventListener('click',function(){
+  if(playing)return;playing=true;var t0=performance.now(),D=3200;
+  (function step(t){var k=Math.min(1,(t-t0)/D);var v=k<.5?1-easeIO(k*2):easeIO(k*2-1);range.value=Math.round(v*100);setFold(v);if(k<1)requestAnimationFrame(step);else playing=false})(t0);
+});
+function easeIO(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+
+/* ---------- hotspots ---------- */
+var D=[
+ {img:'detail-centre-zip.jpg',alt:'Gold zip on the centre box',h:'Centre box zip',p:'The zipped box at the heart of the bag holds the things you reach for most.',w:'Your phone stays secure and is one pull away.'},
+ {img:'detail-triangle-zip.jpg',alt:'Gold zip along a triangle pocket',h:'Triangle pocket zips',p:'Each of the four triangle flaps hides its own zipped pocket.',w:'Small items get their own corner, sorted at a glance.'},
+ {img:'detail-magnet.jpg',alt:'Gold magnetic stud on a leather corner',h:'Magnetic corners',p:'Gold studs at every corner snap together as the bag closes.',w:'It folds and holds without effort, no buckles needed.'},
+ {img:'detail-pocket.jpg',alt:'Inner pocket holding earbuds and a lipstick',h:'Inner pockets',p:'Soft, suede-finish pockets sized for everyday essentials.',w:'Earbuds, lipstick and keys never get mixed together.'}
+];
+var hs=[].slice.call(document.querySelectorAll('.hs')),pi=0,panel=document.getElementById('panel');
+function showD(i){pi=(i+4)%4;var d=D[pi];hs.forEach(function(b,j){b.setAttribute('aria-pressed',j===pi)});
+  var im=document.getElementById('pImg');im.src=d.img;im.alt=d.alt;
+  document.getElementById('pIdx').textContent='Detail '+(pi+1)+' of 4';document.getElementById('pH').textContent=d.h;document.getElementById('pP').textContent=d.p;document.getElementById('pW').textContent=d.w;
+  panel.classList.remove('fade');void panel.offsetWidth;panel.classList.add('fade');}
+hs.forEach(function(b){b.addEventListener('click',function(){showD(+b.dataset.i)})});
+document.getElementById('pPrev').onclick=function(){showD(pi-1)};document.getElementById('pNext').onclick=function(){showD(pi+1)};
+
+/* ---------- colour room ---------- */
+var C=[
+ {n:'Burgundy',m:'Our signature. Deep wine leather and gold, made for evenings that matter.',bg:'#3a0f1b',fg:'#f6ecdc',acc:'#e3b27a'},
+ {n:'Black',m:'Quiet and timeless. Gold hardware glows against the dark leather.',bg:'#121010',fg:'#f2ebe1',acc:'#d7b07a'},
+ {n:'Ivory',m:'Soft and luminous, for daylight, celebrations and summer weddings.',bg:'#eee5d5',fg:'#2a1f1a',acc:'#9a6a3a'},
+ {n:'Sage',m:'A calm, muted green with warm gold accents, easy to wear every day.',bg:'#3d473a',fg:'#eef0e6',acc:'#e0c58f'}
+];
+var room=document.getElementById('room'),chips=[].slice.call(document.querySelectorAll('.chip')),rimgs=[].slice.call(document.querySelectorAll('#roomStage img'));
+function pickC(i,focus){var c=C[i];room.style.setProperty('--room-bg',c.bg);room.style.setProperty('--room-fg',c.fg);room.style.setProperty('--room-acc',c.acc);
+  rimgs.forEach(function(im,j){im.classList.toggle('on',j===i)});
+  chips.forEach(function(ch,j){ch.setAttribute('aria-checked',j===i);ch.tabIndex=j===i?0:-1});if(focus)chips[i].focus();
+  document.getElementById('roomName').textContent=c.n;document.getElementById('roomMood').textContent=c.m;document.getElementById('roomCount').textContent='0'+(i+1)+' / 04';}
+chips.forEach(function(ch,i){ch.tabIndex=i?-1:0;ch.addEventListener('click',function(){pickC(i)});
+  ch.addEventListener('keydown',function(e){var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;if(!d)return;e.preventDefault();pickC((i+d+4)%4,true)})});
+document.getElementById('roomStage').addEventListener('click',function(){var i=chips.findIndex(function(c){return c.getAttribute('aria-checked')==='true'});pickC((i+1)%4)});
+
+/* ---------- measurement tabs ---------- */
+var T=[
+ {b:'20',t:'Folded, the bag is a 20 × 12 cm purse (7.9 × 4.7 in). It sits neatly in the hand or hangs from its gold chain.'},
+ {b:'46',t:'Fully open, it measures 46 cm (18.1 in) corner to corner and lies flat like a tray for everything you carry.'},
+ {b:'5',t:'Just 5 cm (2 in) deep when folded, slim enough to slip into a tote or tuck under your arm.'},
+ {b:'22',t:'The zipped centre box is 22 cm (8.7 in) long, roomy enough for a phone and the essentials you reach for most.'}
+];
+var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+function tab(i,focus){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(focus)tabs[i].focus();
+  document.getElementById('tp').setAttribute('aria-labelledby','tb'+i);
+  document.getElementById('tBig').innerHTML=T[i].b+'<small> cm</small>';document.getElementById('tTxt').textContent=T[i].t;
+  var tp=document.getElementById('tp');tp.classList.remove('fade');void tp.offsetWidth;tp.classList.add('fade');}
+tabs.forEach(function(b,i){b.tabIndex=i?-1:0;b.addEventListener('click',function(){tab(i)});
+  b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();tab((i+d+4)%4,true)})});
+
+/* ---------- flip cards ---------- */
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')})});
+
+/* ---------- story progress ---------- */
+var sl=document.getElementById('storyList'),sb=document.getElementById('storyBar');
+function storyFill(){var r=sl.getBoundingClientRect();var k=clamp((innerHeight*.6-r.top)/r.height,0,1);sb.style.setProperty('--fill',(k*100)+'%');sb.style.height=(k*(r.height-16))+'px'}
+storyFill();
+})();
+</script>
+
+</body></html>
